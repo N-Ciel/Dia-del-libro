@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día del Libro 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos generales y fondo */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffd1df 0%, #ffb6c1 50%, #ffc0cb 100%);
+            cursor: crosshair;
+        }
+
+        /* Contenedor principal estilo Glassmorphism */
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.3);
+            z-index: 10;
+            width: 80%;
+            max-width: 600px;
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d81b60;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Imagen estilo anime */
+        .anime-image {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .anime-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* Libro interactivo */
+        .interactive-book {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(216, 27, 96, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interactive-book:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.4);
+            background: #fff0f5;
+        }
+
+        .book-cover-text {
+            color: #c2185b;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .hidden-quote {
+            display: none;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #880e4f;
+            line-height: 1.5;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pétalos cayendo */
+        .petal {
+            position: absolute;
+            background-color: #ffb6c1;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.8;
+            box-shadow: 0 0 5px rgba(255, 105, 180, 0.5);
+            animation: fall linear infinite, sway ease-in-out infinite alternate;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+
+        @keyframes sway {
+            0% { transform: translateX(0) rotate(0deg); }
+            100% { transform: translateX(50px) rotate(45deg); }
+        }
+
+        /* Flores del cursor */
+        .cursor-flower {
+            position: absolute;
+            font-size: 20px;
+            pointer-events: none;
+            animation: fadeOut 1s forwards;
+            z-index: 9999;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.5) translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <h1>Feliz Día del Libro 🌹</h1>
+        
+        <img src="https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?q=80&w=1000&auto=format&fit=crop" alt="Estética romántica" class="anime-image">
+        
+        <div class="interactive-book" onclick="openBook()">
+            <p class="book-cover-text" id="coverText">🌸 Toca aquí para abrir este libro especial 🌸</p>
+            <div class="hidden-quote" id="quoteText">
+                "Un libro es un sueño que sostienes en tus manos... 
+                Y en el libro de mi vida, mi capítulo favorito siempre será el que comparto contigo." ✨📖
+                "No se brilla sin oscuridad, así como no hay amanecer que no haya derrotado primero a la noche. Tu persistencia es tu propia luz."
+            </div>
+        </div>
+    <script>
+        function openBook() {
+            document.getElementById('coverText').style.display = 'none';
+            document.getElementById('quoteText').style.display = 'block';
+            for(let i=0; i<15; i++) {
+                createPetal(true);
+            }
+        }
+        const petalColors = ['#ffb6c1', '#ffc0cb', '#ff69b4', '#fff0f5'];
+        
+        function createPetal(isBurst = false) {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            const size = Math.random() * 15 + 10;
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size}px`;
+            petal.style.backgroundColor = petalColors[Math.floor(Math.random() * petalColors.length)];
+            petal.style.left = `${Math.random() * 100}vw`;
+            
+            const fallDuration = Math.random() * 5 + 5; 
+            const swayDuration = Math.random() * 2 + 2; 
+            
+            if (isBurst) {
+                petal.style.top = '50%';
+                petal.style.animation = `fall ${fallDuration/2}s linear forwards, sway ${swayDuration}s ease-in-out infinite alternate`;
+            } else {
+                petal.style.animationDuration = `${fallDuration}s, ${swayDuration}s`;
+            }
+
+            document.body.appendChild(petal);
+            setTimeout(() => {
+                petal.remove();
+            }, fallDuration * 1000);
+        }
+        setInterval(() => createPetal(false), 300);
+        for(let i=0; i<20; i++) {
+            setTimeout(() => createPetal(false), Math.random() * 2000);
+}
+        const flowers = ['🌸', '🌹', '✨', '🌺'];
+        
+        document.addEventListener('mousemove', function(e){
+            if(Math.random() > 0.8) {
+                const flower = document.createElement('div');
+                flower.classList.add('cursor-flower');
+                flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = `${e.pageX}px`;
+                flower.style.top = `${e.pageY}px`;
+                
+                document.body.appendChild(flower);
+                setTimeout(() => {
+                    flower.remove();
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
